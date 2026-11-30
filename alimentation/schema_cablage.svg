@@ -155,6 +155,10 @@
   </g>
   <text font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" fill="#444" font-size="10.5px" x="594" y="632" text-anchor="middle">câbles 2,5 mm² · retours − → barre 0 V</text>
 
+  <!-- Commande 24 V des drivers (ajout du 30 novembre 2026) -->
+  <path stroke="#c2185b" stroke-width="2" fill="none" d="M668 300 V585 M668 345 H652 M668 425 H652 M668 505 H652 M668 585 H652"/>
+  <text font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" fill="#444" font-size="10.5px" x="670" y="445" style="fill:#c2185b" transform="rotate(90 670 445)" text-anchor="middle">DC+ commande 24 V ← F24 (circuit B) · DC− → 0 V</text>
+
   <!-- ============ CIRCUIT B ============ -->
   <rect fill="none" stroke="#b9bec6" stroke-width="1" stroke-dasharray="3 4" x="685" y="250" width="605" height="380"/>
   <text font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" fill="#6b7280" font-size="13px" font-weight="700" x="695" y="268">CIRCUIT B : CALCUL</text>
@@ -210,7 +214,9 @@
   <!-- Réseau : switch Ethernet des Raspberry Pi -->
   <path stroke="#d0312d" stroke-width="2.6" fill="none" d="M1026 374 H1012"/><rect fill="#fff" stroke="#333" stroke-width="1.2" x="990" y="368" width="22" height="12"/><line x1="990" y1="374" x2="1012" y2="374" stroke="#333" stroke-width="1"/><path stroke="#d0312d" stroke-width="2.6" fill="none" d="M990 374 H982"/>
   <text font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" fill="#444" font-size="10.5px" x="1001" y="362" text-anchor="middle">F24</text>
-  <text font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" fill="#444" font-size="10.5px" x="1001" y="394" text-anchor="middle">2 A</text>
+  <text font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" fill="#444" font-size="10.5px" x="1001" y="394" text-anchor="middle" style="fill:#c2185b;font-weight:bold">3 A</text>
+  <path stroke="#c2185b" stroke-width="2" fill="none" d="M986 374 V336 H905"/><circle cx="986" cy="374" r="2.5" fill="#c2185b"/>
+  <text font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" fill="#444" font-size="10.5px" x="982" y="332" text-anchor="end" style="fill:#c2185b">→ DC+ drivers M1–M4</text>
   <rect fill="#eef3fb" stroke="#333" stroke-width="1.2" x="845" y="345" width="137" height="58"/>
   <text font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" fill="#1d1d1f" font-size="12px" font-weight="700" x="913" y="361" text-anchor="middle">SW1 switch Ethernet</text>
   <text font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" fill="#444" font-size="10.5px" x="913" y="374" text-anchor="middle">8 ports Gigabit, 12–48 V</text>
@@ -288,5 +294,6 @@
     <rect fill="#fff" stroke="#333" stroke-width="1.2" x="760" y="-7" width="30" height="14"/><line x1="760" y1="0" x2="790" y2="0" stroke="#333" stroke-width="1"/><text font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" fill="#444" font-size="10.5px" x="798" y="4">fusible</text>
     <path stroke="#8e44ad" stroke-width="1.8" fill="none" d="M870 0 H900"/><text font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" fill="#444" font-size="10.5px" x="908" y="4">audio analogique</text>
     <path stroke="#d35400" stroke-width="1.8" fill="none" d="M1030 0 H1060"/><text font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" fill="#444" font-size="10.5px" x="1068" y="4">Ethernet (RJ45)</text>
+    <path stroke="#c2185b" stroke-width="2" fill="none" d="M1030 18 H1060"/><text font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" fill="#444" font-size="10.5px" x="1068" y="22" style="fill:#c2185b">modifié le 30 nov. 2026</text>
   </g>
 </svg>

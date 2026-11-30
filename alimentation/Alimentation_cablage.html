@@ -42,6 +42,7 @@
   .usb { stroke: var(--usb); stroke-width: 1.6; fill: none; stroke-dasharray: 4 4; }
   .aud { stroke: #8e44ad; stroke-width: 1.8; fill: none; }
   .eth { stroke: #d35400; stroke-width: 1.8; fill: none; }
+  .maj { stroke: #c2185b; stroke-width: 2; fill: none; }
   .panel { stroke: #888; stroke-width: 1.5; stroke-dasharray: 6 4; }
   .zone { fill: none; stroke: #b9bec6; stroke-width: 1; stroke-dasharray: 3 4; }
   text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #1d1d1f; }
@@ -64,12 +65,27 @@
     tr, .card { break-inside: avoid; }
     a { color: var(--cmd); }
   }
+  .nv { color: #c2185b; font-weight: 600; }
+  tr.nouveau td { background: #fde7f0; }
+  li.nouveau { color: #c2185b; }
+  .card.nouveau, .nouveau-box { border: 2px solid #c2185b; background: #fff5f9; }
+  .nouveau-box h3, .card.nouveau h3 { color: #c2185b; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 </style>
 </head>
 <body>
 <main>
 <h1>Alimentation et câblage de la plateforme</h1>
 <p class="sub">4 roues mecanum RoboCT CTM300-7 (24 V) et kit NVIDIA Jetson AGX Thor, commandée par une Raspberry Pi, avec micro et enceintes pour dialoguer avec la sculpture. Deux batteries LiFePO4 25,6 V / 50 Ah, deux circuits séparés, une seule prise de recharge.</p>
+<div class="card nouveau-box" style="margin:10px 0 14px"><h3>Modifications du 30 novembre 2026, après les premières commandes</h3>
+<p>Elles apparaissent <span class="nv">en magenta</span> dans tout le document, schéma compris. <b>Aucune ne demande de commande supplémentaire.</b></p>
+<ul>
+<li>Drivers des roues à double alimentation (doc RoboCT V1.2) : ligne de commande 24 V ajoutée, de F24 vers DC+ des 4 drivers. F24 passe de 2 A à 3 A (fusible déjà dans l'assortiment commandé).</li>
+<li>Roues : caractéristiques de la V1.2 (173 W, 12,4 A nominal, drivers COBRA 48xx).</li>
+<li>Réponses de Manly du 25 novembre : seuils du BMS, port CAN, ID fixes confirmés.</li>
+<li>Nouvelle section « Mise en marche et arrêt » : ordre imposé par les drivers.</li>
+<li>Points à vérifier mis à jour.</li>
+</ul></div>
 
 <div class="grid">
   <div class="card"><h3>Circuit A : traction</h3><p>BAT-A alimente les 4 roues. L'arrêt d'urgence coupe ce circuit, et ce circuit seulement.</p></div>
@@ -233,6 +249,10 @@
   </g>
   <text x="594" y="632" class="ts" text-anchor="middle">câbles 2,5 mm² · retours − → barre 0 V</text>
 
+  <!-- Commande 24 V des drivers (ajout du 30 novembre 2026) -->
+  <path d="M668 300 V585 M668 345 H652 M668 425 H652 M668 505 H652 M668 585 H652" class="maj"/>
+  <text x="670" y="445" class="ts" style="fill:#c2185b" transform="rotate(90 670 445)" text-anchor="middle">DC+ commande 24 V ← F24 (circuit B) · DC− → 0 V</text>
+
   <!-- ============ CIRCUIT B ============ -->
   <rect x="685" y="250" width="605" height="380" class="zone"/>
   <text x="695" y="268" class="zt">CIRCUIT B : CALCUL</text>
@@ -288,7 +308,9 @@
   <!-- Réseau : switch Ethernet des Raspberry Pi -->
   <path d="M1026 374 H1012" class="pos"/><rect x="990" y="368" width="22" height="12" class="fuse"/><line x1="990" y1="374" x2="1012" y2="374" stroke="#333" stroke-width="1"/><path d="M990 374 H982" class="pos"/>
   <text x="1001" y="362" class="ts" text-anchor="middle">F24</text>
-  <text x="1001" y="394" class="ts" text-anchor="middle">2 A</text>
+  <text x="1001" y="394" class="ts" text-anchor="middle" style="fill:#c2185b;font-weight:bold">3 A</text>
+  <path d="M986 374 V336 H905" class="maj"/><circle cx="986" cy="374" r="2.5" fill="#c2185b"/>
+  <text x="982" y="332" class="ts" text-anchor="end" style="fill:#c2185b">→ DC+ drivers M1–M4</text>
   <rect x="845" y="345" width="137" height="58" class="load"/>
   <text x="913" y="361" class="t b" text-anchor="middle">SW1 switch Ethernet</text>
   <text x="913" y="374" class="ts" text-anchor="middle">8 ports Gigabit, 12–48 V</text>
@@ -366,6 +388,7 @@
     <rect x="760" y="-7" width="30" height="14" class="fuse"/><line x1="760" y1="0" x2="790" y2="0" stroke="#333" stroke-width="1"/><text x="798" y="4" class="ts">fusible</text>
     <path d="M870 0 H900" class="aud"/><text x="908" y="4" class="ts">audio analogique</text>
     <path d="M1030 0 H1060" class="eth"/><text x="1068" y="4" class="ts">Ethernet (RJ45)</text>
+    <path d="M1030 18 H1060" class="maj"/><text x="1068" y="22" class="ts" style="fill:#c2185b">modifié le 30 nov. 2026</text>
   </g>
 </svg>
 </div>
@@ -376,7 +399,7 @@
   <thead><tr><th>Repère</th><th>Désignation</th><th>Référence</th><th>Qté</th><th>Caractéristiques, remarques</th><th>Prix indicatif</th><th>Lien</th></tr></thead>
   <tbody>
     <tr><td colspan="7"><span class="tag">Déjà possédé</span></td></tr>
-    <tr><td class="r">M1–M4</td><td>Roues motorisées</td><td>RoboCT CTM300-7 (24 V)</td><td>4</td><td>Déjà en place sur la plateforme.</td><td>—</td><td><a href="https://www.roboct-global.com/mobile-robot-components/mecanum-wheel/mecanum-omni-wheel.html" target="_blank" rel="noopener">RoboCT</a></td></tr>
+    <tr class="nouveau"><td class="r">M1–M4</td><td>Roues motorisées</td><td>RoboCT CTM300-7 (24 V)</td><td>4</td><td>Déjà en place sur la plateforme. <span class="nv">Moteur 173 W, 12,4 A nominal, 7 N·m (10 N·m en crête). Drivers COBRA 48xx (version 6 A ou 12 A : à lire sur l'étiquette) à <b>double alimentation</b> : commande 24 V sur DC+/DC− (CN1, broches 5 et 6), puissance 18–48 V sur DP+/DP− (broches 8 et 7). Fiche RoboCT V1.2.</span></td><td>—</td><td><a href="https://www.roboct-global.com/mobile-robot-components/mecanum-wheel/mecanum-omni-wheel.html" target="_blank" rel="noopener">RoboCT</a></td></tr>
     <tr><td class="r">U1</td><td>Calculateur</td><td>NVIDIA Jetson AGX Thor, kit de développement (T5000)</td><td>1</td><td>Alimenté par son entrée Micro-Fit 9–28 V continu (8 A max), à travers U4. Connecteur Micro-Fit 3.0, 2 × 2 contacts au pas de 3 mm : broches 1 et 2 = + (9–28 V), broches 3 et 4 = 0 V, d'après la spécification de la carte porteuse NVIDIA. Câble : ligne « Câble Micro-Fit du Jetson ».</td><td>—</td><td><a href="https://www.amazon.fr/dp/B0FTM2LXSF" target="_blank" rel="noopener">Amazon</a></td></tr>
     <tr><td class="r">U9</td><td>Raspberry Pi des caméras et de la commande</td><td>Raspberry Pi 3</td><td>4</td><td>Une carte par caméra U10, pour que les 4 caméras filment en même temps. L'une d'elles pilote aussi les roues par les interfaces CAN U3 et U7, lit les BMS et reçoit les distances de l'Arduino U11. Toutes identiques, pour uniformiser le matériel. La caméra Camera Module 3 fonctionne sur Pi 3 (Raspberry Pi OS récent, pile libcamera) ; la Pi 3 encode la vidéo en H.264 jusqu'en 1080p30. Chacune alimentée en 5,1 V par son abaisseur U8 (connecteur micro-USB). Alimentation conseillée : 5,1 V et 2,5 A ; la carte et la caméra consomment en pratique moins de 1 A.</td><td>—</td><td>—</td></tr>
     <tr><td class="r">U11</td><td>Carte Arduino des capteurs à ultrasons</td><td>Arduino (modèle à préciser)</td><td>1</td><td>Lit les capteurs à ultrasons US et transmet les distances à la Raspberry Pi 3 de commande par USB, qui l'alimente en 5 V.</td><td>—</td><td>—</td></tr>
@@ -395,7 +418,7 @@
     <tr><td class="r">C4</td><td>Câble 6 mm² noir</td><td>HELU H07V-K 1 × 6 mm² noir, au mètre (Conrad 1524366)</td><td>2 m</td><td>− BAT-B et − X2 → barre 0 V.</td><td>1,91 € HT/m</td><td><a href="https://www.conrad.fr/fr/p/helu-29177-conducteur-individuel-h07v-k-1-x-6-mm-noir-marchandise-vendue-au-metre-1524366.html" target="_blank" rel="noopener">lien</a></td></tr>
     <tr><td class="r">C5</td><td>Câble 2,5 mm² rouge</td><td>HELU H07V-K 1 × 2,5 mm² rouge, au mètre (Conrad 1525002)</td><td>6 m</td><td>DB-A → 4 roues ; DB-B → U4 et U2 ; U4 → Jetson.</td><td>1,49 € HT/m</td><td><a href="https://www.conrad.fr/fr/p/helu-29149-conducteur-individuel-h07v-k-1-x-2-50-mm-rouge-marchandise-vendue-au-metre-1525002.html" target="_blank" rel="noopener">lien</a></td></tr>
     <tr><td class="r">C6</td><td>Câble 2,5 mm² noir</td><td>HELU H07V-K 1 × 2,5 mm² noir, au mètre (Conrad 1524588)</td><td>6 m</td><td>Retours − des roues, de U4, de U2 et du Jetson → barre 0 V.</td><td>1,49 € HT/m</td><td><a href="https://www.conrad.fr/fr/p/helu-29145-conducteur-individuel-h07v-k-1-x-2-50-mm-noir-marchandise-vendue-au-metre-1524588.html" target="_blank" rel="noopener">lien</a></td></tr>
-    <tr><td class="r">C7</td><td>Câble 0,75 mm² rouge</td><td>HELU H05V-K 1 × 0,75 mm² rouge, au mètre (Conrad 1524557)</td><td>10 m</td><td>Boucle d'arrêt d'urgence (ES, K3, K2, RA, bobines K1 et K2), abaisseurs U8, switch SW1.</td><td>0,48 € HT/m</td><td><a href="https://www.conrad.fr/fr/p/helu-29101-conducteur-individuel-h05v-k-1-x-0-75-mm-rouge-marchandise-vendue-au-metre-1524557.html" target="_blank" rel="noopener">lien</a></td></tr>
+    <tr><td class="r">C7</td><td>Câble 0,75 mm² rouge</td><td>HELU H05V-K 1 × 0,75 mm² rouge, au mètre (Conrad 1524557)</td><td>10 m</td><td>Boucle d'arrêt d'urgence (ES, K3, K2, RA, bobines K1 et K2), abaisseurs U8, switch SW1<span class="nv">, commande 24 V des 4 drivers</span>.</td><td>0,48 € HT/m</td><td><a href="https://www.conrad.fr/fr/p/helu-29101-conducteur-individuel-h05v-k-1-x-0-75-mm-rouge-marchandise-vendue-au-metre-1524557.html" target="_blank" rel="noopener">lien</a></td></tr>
     <tr><td class="r">C8</td><td>Câble 0,75 mm² noir</td><td>HELU H05V-K 1 × 0,75 mm² noir, au mètre (Conrad 1524992)</td><td>10 m</td><td>Retours − des mêmes circuits.</td><td>0,49 € HT/m</td><td><a href="https://www.conrad.fr/fr/p/helu-29097-conducteur-individuel-h05v-k-1-x-0-75-mm-noir-marchandise-vendue-au-metre-1524992.html" target="_blank" rel="noopener">lien</a></td></tr>
     <tr><td class="r">C9</td><td>Câble bus CAN</td><td>LAPP UNITRONIC BUS 1 × 2 × 0,22 mm², paire torsadée blindée, au mètre (Conrad 603992)</td><td>10 m</td><td>Les 3 bus CAN : roues (≈ 5 m), BMS de BAT-A et de BAT-B (≈ 2 m chacun). Blindage relié au 0 V d'un seul côté.</td><td>1,92 € HT/m</td><td><a href="https://www.conrad.fr/fr/p/lapp-2170260-1-cable-bus-unitronic-bus-1-x-2-x-0-22-mm-violet-marchandise-vendue-au-metre-603992.html" target="_blank" rel="noopener">lien</a></td></tr>
     <tr><td colspan="7"><span class="tag">Fournisseur 3 : Amazon.fr (chargeur, répartiteur D1, coupe-batteries, porte-fusibles, arrêt d'urgence, convertisseur U4, distribution, fusibles, audio, interfaces CAN, abaisseurs, réseau)</span></td></tr>
@@ -403,8 +426,8 @@
     <tr><td class="r">D1</td><td>Répartiteur de charge</td><td>Victron Argo FET 100-2, 2 batteries, 100 A (ARG100201020R)</td><td>1</td><td>Recharge BAT-A et BAT-B en même temps sans les relier entre elles ; chute de tension inférieure à 0,1 V. Relier sa borne GND au 0 V. Les deux sorties suffisent. Remplace l'Argo FET 100-3 de Conrad, pour le délai ; vendu sur Amazon par EnergyExpress24.</td><td>108,46 € TTC</td><td><a href="https://www.amazon.fr/dp/B00NT9N3GM" target="_blank" rel="noopener">Amazon</a></td></tr>
     <tr><td class="r">S1, S2</td><td>Coupe-batteries</td><td>Victron Energy Battery Switch ON/OFF 275 A, VBS127010010</td><td>2</td><td>Placés après le point de charge : les batteries se rechargent même interrupteurs ouverts. Jusqu'à 48 V ; poignée amovible pour condamner la coupure. Indisponible chez Conrad ; vendu sur Amazon par LEMONA Electronics.</td><td>37,33 € TTC pièce<br>74,66 € les 2</td><td><a href="https://www.amazon.fr/dp/B095X94JXF" target="_blank" rel="noopener">Amazon</a></td></tr>
     <tr><td class="r">U4</td><td>Convertisseur isolé 24 → 24 V</td><td>Victron Orion-Tr 24/24-12A, 280 W, isolé (ORI242428040)</td><td>1</td><td>Alimente le Jetson en 24 V stabilisé : une batterie LiFePO4 en charge monte à 28,4–29,2 V, au-delà des 28 V admis par le kit Thor. 280 W suffisent (Jetson ≤ 8 A). Délai trop long chez Conrad (novembre 2026) ; vendu sur Amazon par Solokraft AB, revendeur Victron.</td><td>120,10 € TTC</td><td><a href="https://www.amazon.fr/dp/B07DQ534QX" target="_blank" rel="noopener">Amazon</a></td></tr>
-    <tr><td class="r">DB-A, DB-B</td><td>Distribution à fusibles</td><td>Blue Sea Systems 5045, bloc à fusibles plats ATO/ATC, 4 circuits, source commune, avec couvercle</td><td>2</td><td>Un bloc par circuit : 100 A par bloc, 30 A par circuit, 32 V continu. DB-A : 4 × 15 A (roues). DB-B : 20 A (U4), 5 A (U2), 5 A (U8, abaisseurs), 2 A (SW1, switch). Fusibles : voir la ligne « Fusibles plats ». La barre Victron prévue n'est plus vendue chez Conrad.</td><td>51,28 € pièce<br>102,56 € les 2</td><td><a href="https://www.amazon.fr/dp/B01BV1MS1K" target="_blank" rel="noopener">Amazon</a></td></tr>
-    <tr><td class="r">F11–F14, F21–F24</td><td>Fusibles plats</td><td>Chanzon, assortiment de 120 fusibles à lame standard ATO/ATC, homologués UL, 32 V : 12 de chaque calibre 2, 3, 5, 10, 15, 20, 25, 30, 35 et 40 A</td><td>1 lot</td><td>Pour les blocs DB-A et DB-B : 4 × 15 A (F11–F14), 20 A (F21), 2 × 5 A (F22, F23), 2 A (F24). Le reste sert de rechange.</td><td>14,99 € TTC</td><td><a href="https://www.amazon.fr/dp/B0CYT37PK9" target="_blank" rel="noopener">Amazon</a></td></tr>
+    <tr><td class="r">DB-A, DB-B</td><td>Distribution à fusibles</td><td>Blue Sea Systems 5045, bloc à fusibles plats ATO/ATC, 4 circuits, source commune, avec couvercle</td><td>2</td><td>Un bloc par circuit : 100 A par bloc, 30 A par circuit, 32 V continu. DB-A : 4 × 15 A (roues). DB-B : 20 A (U4), 5 A (U2), 5 A (U8, abaisseurs), <span class="nv">3 A (SW1, switch, et commande 24 V des 4 drivers)</span>. Fusibles : voir la ligne « Fusibles plats ». La barre Victron prévue n'est plus vendue chez Conrad.</td><td>51,28 € pièce<br>102,56 € les 2</td><td><a href="https://www.amazon.fr/dp/B01BV1MS1K" target="_blank" rel="noopener">Amazon</a></td></tr>
+    <tr><td class="r">F11–F14, F21–F24</td><td>Fusibles plats</td><td>Chanzon, assortiment de 120 fusibles à lame standard ATO/ATC, homologués UL, 32 V : 12 de chaque calibre 2, 3, 5, 10, 15, 20, 25, 30, 35 et 40 A</td><td>1 lot</td><td>Pour les blocs DB-A et DB-B : 4 × 15 A (F11–F14), 20 A (F21), 2 × 5 A (F22, F23), <span class="nv">3 A (F24), déjà dans l'assortiment : rien à commander</span>. Le reste sert de rechange.</td><td>14,99 € TTC</td><td><a href="https://www.amazon.fr/dp/B0CYT37PK9" target="_blank" rel="noopener">Amazon</a></td></tr>
     <tr><td class="r">—</td><td>Rail DIN</td><td>Rails DIN 35 mm perforés, acier, 300 mm, lot de 4</td><td>1 lot</td><td>Pour fixer K2, K3 et le switch SW1. Remplace le rail Conrad, livré seulement le 18 décembre.</td><td>9,49 € TTC</td><td><a href="https://www.amazon.fr/dp/B0HHR8WN2J" target="_blank" rel="noopener">Amazon</a></td></tr>
     <tr><td class="r">F0, F2</td><td>Fusible MIDI 30 A</td><td>HELLA, fusible MIDI 30 A, 32 V</td><td>2</td><td>F0 (derrière la prise de charge X2) et F2 (BAT-B). Pour les porte-fusibles Victron MIDI.</td><td>5,40 € TTC pièce</td><td><a href="https://www.amazon.fr/dp/B00H8WHL2I" target="_blank" rel="noopener">Amazon</a></td></tr>
     <tr><td class="r">F1</td><td>Fusible MIDI 50 A</td><td>AUPROTEC, fusible MIDI 50 A, 32 V</td><td>1</td><td>F1 (BAT-A, traction). Pour le porte-fusible Victron MIDI.</td><td>7,90 € TTC</td><td><a href="https://www.amazon.fr/dp/B017XDIGFC" target="_blank" rel="noopener">Amazon</a></td></tr>
@@ -432,7 +455,7 @@
     <tr><td class="r">—</td><td>Câble USB de l'Arduino</td><td>UGREEN, USB-A vers USB-B, 1 m</td><td>1</td><td>Relie l'Arduino U11 à la Raspberry Pi 3 de commande (données et 5 V). Pour une Arduino Uno ou Mega ; à changer si le modèle a un autre connecteur (Nano : mini- ou micro-USB).</td><td>5,84 € TTC</td><td><a href="https://www.amazon.fr/dp/B086ZHLW5T" target="_blank" rel="noopener">Amazon</a></td></tr>
 
     <tr><td colspan="7"><span class="tag">Fournisseur 2 : batteries Manly</span></td></tr>
-    <tr><td class="r">BAT-A, BAT-B</td><td>Batterie LiFePO4 25,6 V 50 Ah (Manly)</td><td>Manly MLP2450A avec CAN (protocole BMS JBD)</td><td>2</td><td><b>Le niveau de charge se lit sur le bus CAN</b>, par la Raspberry Pi 3 qui pilote les roues (une interface USB-CAN par batterie : U3 et U7), qui le transmet au Jetson. BMS 50 A en continu, 60 A en pointe (&lt; 1 s), IP67, 6 000 cycles à 80 %, garantie 5 ans, bornes M6. 330 × 172 × 237 mm, 10,3 kg. Charge à 29,0 V. Devis reçu : livraison DDP par avion, délai de 15 à 20 jours ouvrés plus 12 à 15 jours de transport.</td><td>298 USD pièce<br>994 USD les 2, port DDP compris</td><td><a href="https://www.manlybatteries.com/24v-lifepo4-battery/lithium-24v-50ah-battery.html" target="_blank" rel="noopener">lien</a> · <a href="https://www.manlybatteries.com/24v-lifepo4-battery/battery-for-autonomous-mobile-robots.html" target="_blank" rel="noopener">gamme robots</a></td></tr>
+    <tr><td class="r">BAT-A, BAT-B</td><td>Batterie LiFePO4 25,6 V 50 Ah (Manly)</td><td>Manly MLP2450A avec CAN (protocole BMS JBD)</td><td>2</td><td><b>Le niveau de charge se lit sur le bus CAN</b>, par la Raspberry Pi 3 qui pilote les roues (une interface USB-CAN par batterie : U3 et U7), qui le transmet au Jetson. BMS 50 A en continu, 60 A en pointe (&lt; 1 s), IP67, 6 000 cycles à 80 %, garantie 5 ans, bornes M6. 330 × 172 × 237 mm, 10,3 kg. Charge à 29,0 V. <span class="nv">Réponse de Manly (25 novembre) : ID CAN fixes ; port CAN isolé et fil CAN GND sur demande ; fiche GX et câble fournis ; pas de résistance de 120 Ω intégrée ; coupure basse 19,2 V (reprise 21,6 V) ; surintensité 65 A pendant 2 s.</span> Devis reçu : livraison DDP par avion, délai de 15 à 20 jours ouvrés plus 12 à 15 jours de transport.</td><td>298 USD pièce<br>994 USD les 2, port DDP compris</td><td><a href="https://www.manlybatteries.com/24v-lifepo4-battery/lithium-24v-50ah-battery.html" target="_blank" rel="noopener">lien</a> · <a href="https://www.manlybatteries.com/24v-lifepo4-battery/battery-for-autonomous-mobile-robots.html" target="_blank" rel="noopener">gamme robots</a></td></tr>
   </tbody>
 </table>
 </div>
@@ -492,15 +515,15 @@
   <tbody>
     <tr><td class="r">Tension, capacité</td><td>24 V LiFePO4, 50 Ah</td><td>25,6 V (8 cellules), 50 Ah, 1,28 kWh</td><td>Conforme</td></tr>
     <tr><td class="r">Courant continu</td><td>≥ 50 A (calibre de F1)</td><td>50 A</td><td>Conforme, sans marge : F1 et le BMS ont le même calibre</td></tr>
-    <tr><td class="r">Pointe</td><td>Démarrages des 4 roues</td><td>60 A pendant moins d'1 s</td><td>Conforme pour la traction. Courant d'appel des variateurs à la fermeture de K1 : à vérifier</td></tr>
+    <tr class="nouveau"><td class="r">Pointe</td><td>Démarrages des 4 roues</td><td>60 A pendant moins d'1 s</td><td>Conforme pour la traction. Courant d'appel des variateurs à la fermeture de K1 : à vérifier <span class="nv">Surintensité du BMS : 65 A pendant 2 s. Usage lent en salle : 10 à 15 A attendus. Seuil de court-circuit demandé à Manly</span></td></tr>
     <tr><td class="r">Charge</td><td>Chargeur 28,4 V, 16 A partagés entre les 2 batteries</td><td>29,0 ± 0,2 V, 10 A conseillés, 50 A max</td><td>Conforme : environ 8 A par batterie. À 28,4 V la charge est un peu incomplète mais ménage les cellules ; 28,8 V possible</td></tr>
     <tr><td class="r">Température</td><td>Pas de charge sous 0 °C</td><td>Charge 0 à 45 °C, protection basse température dans le BMS</td><td>Conforme</td></tr>
     <tr><td class="r">Niveau de charge</td><td>Lisible par la Raspberry Pi de commande et le Jetson</td><td>CAN : état de charge en %, tension, courant, capacité restante, cycles, températures, tension de chaque cellule, défauts</td><td>Conforme, avec les réserves d'intégration ci-dessous</td></tr>
     <tr><td class="r">Encombrement, masse</td><td>Logement à prévoir</td><td>330 × 172 × 237 mm, 10,3 kg</td><td>Vérifier l'implantation sur la plateforme</td></tr>
     <tr><td class="r">Robustesse</td><td>Usage en intérieur, robot</td><td>IP67, 6 000 cycles à 80 %, garantie 5 ans</td><td>Conforme</td></tr>
     <tr><td class="r">Raccordement</td><td>Cosses 10 mm² et 6 mm²</td><td>2 bornes M6</td><td>Conforme : cosses à œillet M6</td></tr>
-    <tr><td class="r">Coupure basse</td><td>Connue, pour régler l'arrêt du Jetson</td><td>Non indiquée</td><td>À demander</td></tr>
-    <tr><td class="r">Port CAN</td><td>Isolé, connecteur connu</td><td>Isolation, débit et ID « à confirmer séparément » d'après la fiche</td><td>À demander</td></tr>
+    <tr class="nouveau"><td class="r">Coupure basse</td><td>Connue, pour régler l'arrêt du Jetson</td><td><span class="nv">Cellule 2,4 V (reprise 2,7 V) ; batterie 19,2 V (reprise 21,6 V)</span></td><td><span class="nv">Conforme. Arrêter le Jetson par logiciel avant, vers 23 V ou 10 %</span></td></tr>
+    <tr class="nouveau"><td class="r">Port CAN</td><td>Isolé, connecteur connu</td><td><span class="nv">250 kbit/s, trames 11 bits ; ID fixes 0x100–0x112 ; isolation galvanique sur demande ; connecteur GX (CAN-H, CAN-L, CAN GND en option), brochage fourni à la commande ; fiche et câble fournis ; pas de 120 Ω intégrée</span></td><td><span class="nv">Conforme. Isolation et CAN GND à demander ; terminaison 120 Ω à poser côté batterie</span></td></tr>
     <tr><td class="r">Transport aérien</td><td>Documents obligatoires</td><td>Non fournis</td><td>Demander UN38.3 et fiche de données de sécurité (FDS/MSDS)</td></tr>
   </tbody>
 </table>
@@ -510,18 +533,21 @@
   <div class="card warn"><h3>Intégration CAN : ce qui change</h3><ul>
     <li>Le BMS parle à 250 kbit/s avec des ID fixes de 0x100 à 0x112. La Raspberry Pi de commande doit envoyer une trame « remote » (RTR) par ID, et la batterie répond. Chaque réponse contient 6 octets et un CRC-16 Modbus.</li>
     <li>Le débit des roues n'est sans doute pas le même, et l'ID 0x100 est réservé en CANopen (TIME). <b>Les BMS ne vont donc pas sur le bus des roues</b> : ils ont leur propre bus, sur la voie 2 du CANalyst-II.</li>
-    <li><b>Les deux batteries répondent aux mêmes ID.</b> Sur un même bus, leurs réponses entrent en collision. <b>Solution retenue : un bus par batterie.</b> BAT-A est lue par la voie 2 de U3, BAT-B par une seconde interface CANalyst-II (U7). Si Manly peut programmer des ID différents, U7 devient inutile.</li>
+    <li><b>Les deux batteries répondent aux mêmes ID.</b> Sur un même bus, leurs réponses entrent en collision. <b>Solution retenue : un bus par batterie.</b> BAT-A est lue par la voie 2 de U3, BAT-B par une seconde interface CANalyst-II (U7). <span class="nv">Manly confirme que les ID sont fixes : cette solution est définitive. Pas de terminaison dans la batterie : poser une résistance de 120 Ω côté batterie sur chaque bus BMS.</span></li>
   </ul></div>
-  <div class="card warn"><h3>Questions à poser à Manly</h3><ul>
-    <li>ID CAN différents pour les deux batteries (par exemple décalés de 0x20) : possible en usine ? Sans cela, la seconde interface U7 règle le problème.</li>
-    <li>Port CAN : isolation galvanique, connecteur et brochage, résistance de 120 Ω intégrée ou non.</li>
-    <li>Seuils de coupure basse tension et de reprise ; tenue au courant d'appel à la mise sous tension.</li>
-    <li>Certificat UN38.3 et FDS pour le transport aérien.</li>
-    <li>Le prix DDP comprend-il la TVA et les droits français ? Facture au nom de l'université, paiement sur bon de commande possible ?</li>
-    <li>Câble CAN fourni ? Consommation du BMS en veille ?</li>
+  <div class="card nouveau"><h3>Réponses de Manly (25 novembre) et questions restantes</h3><ul>
+    <li>Réponses : ID CAN fixes (un autre BMS permettrait de choisir la batterie sur le bus, non retenu) ; 250 kbit/s et trames 11 bits confirmés ; isolation et CAN GND sur demande ; fiche GX et câble fournis ; pas de 120 Ω ; seuils de coupure et de surintensité ci-dessus.</li>
+    <li>À demander (mail préparé le 30 novembre) : isolation et CAN GND sur les deux batteries ; référence du connecteur et brochage ; longueur du câble ; seuil et délai de la protection court-circuit (courant d'appel à la fermeture de K1) ; confirmation que le BMS standard convient à l'usage lent ; UN38.3 et FDS ; TVA et droits dans le prix DDP ; facturation ; consommation en veille ; date d'expédition.</li>
   </ul></div>
   <div class="card"><h3>Bilan</h3><p><b>Batteries Manly retenues.</b> Les caractéristiques électriques répondent au besoin, et l'état de charge se lit sur le bus CAN. Les ID CAN identiques ne bloquent plus : chaque batterie a sa propre interface USB-CAN. Pour l'université, vérifier aussi que le service achats peut payer un fournisseur hors Union européenne.</p></div>
 </div>
+
+<h2 class="nv">Mise en marche et arrêt</h2>
+<div class="card nouveau-box"><p>Les drivers COBRA des roues exigent que leur alimentation de commande (DC, 24 V, venant du circuit B par F24) soit présente <b>avant</b> leur alimentation de puissance (DP, derrière K1), et qu'elle soit coupée <b>après</b>. Sinon, les drivers risquent d'être endommagés.</p>
+<ol>
+  <li><b>Mise en marche :</b> fermer S2 (circuit B : Jetson, Raspberry Pi, commande des drivers). Puis fermer S1, vérifier que ES est relâché, et appuyer sur RA : K1 alimente la puissance des drivers.</li>
+  <li><b>Arrêt :</b> appuyer sur ES (ou ouvrir S1) : la puissance des drivers est coupée. Arrêter ensuite proprement le Jetson et les Raspberry Pi, puis ouvrir S2.</li>
+</ol></div>
 
 <h2>Recharge : mode d'emploi</h2>
 <ol>
@@ -533,8 +559,8 @@
 
 <h2>Points à vérifier</h2>
 <div class="grid">
-  <div class="card warn"><h3>Batteries</h3><ul><li>Le BMS doit tenir au moins 50 A en continu (calibre de F1) : 50 A annoncés pour la Manly.</li><li>Charge interdite en dessous de 0 °C : le BMS doit la bloquer (confirmé pour la Manly).</li><li>État de charge sur le bus CAN confirmé par le protocole ; ID identiques sur les deux batteries, d'où une interface USB-CAN par batterie (U3 voie 2 et U7).</li><li>Délai Manly : 15 à 20 jours ouvrés plus 12 à 15 jours de transport, à intégrer au planning.</li></ul></div>
-  <div class="card warn"><h3>Roues CTM300-7</h3><ul><li>Seuil de coupure basse des variateurs : la batterie descend vers 20 V en fin de décharge.</li><li>Capacité d'entrée des variateurs : si l'appel de courant est fort, il faut ajouter une précharge en parallèle sur K1 (à valider avec RoboCT).</li><li>Courant maximal par roue pour confirmer les fusibles de 15 A.</li></ul></div>
+  <div class="card warn"><h3>Batteries</h3><ul><li>Le BMS doit tenir au moins 50 A en continu (calibre de F1) : 50 A annoncés pour la Manly.</li><li>Charge interdite en dessous de 0 °C : le BMS doit la bloquer (confirmé pour la Manly).</li><li>État de charge sur le bus CAN confirmé par le protocole ; ID identiques sur les deux batteries, d'où une interface USB-CAN par batterie (U3 voie 2 et U7).</li><li>Délai Manly : 15 à 20 jours ouvrés plus 12 à 15 jours de transport, à intégrer au planning.</li><li class="nouveau">Seuils du BMS (Manly, 25 novembre) : coupure cellule 2,4 V, batterie 19,2 V (reprise 21,6 V) ; surintensité 65 A pendant 2 s. Le logiciel doit arrêter le Jetson avant la coupure, vers 23 V ou 10 %.</li></ul></div>
+  <div class="card warn"><h3>Roues CTM300-7</h3><ul><li>Seuil de coupure basse des variateurs : la batterie descend vers 20 V en fin de décharge.</li><li>Capacité d'entrée des variateurs : si l'appel de courant est fort, il faut ajouter une précharge en parallèle sur K1 (à valider avec RoboCT).</li><li class="nouveau">Courant : 12,4 A nominal par moteur (fiche V1.2). En usage lent en salle, 10 à 15 A attendus pour les 4 roues ; régler quand même une limite de courant dans chaque driver (par exemple 14 A) et des rampes douces. Les fusibles de 15 A conviennent.</li><li class="nouveau">Version des drivers : lire 4806 (6 A) ou 4812 (12 A) sur l'étiquette.</li><li class="nouveau">Double alimentation : câbler DC+/DC− (commande 24 V, depuis F24) et DP+/DP− (puissance, derrière K1), et respecter l'ordre de la section « Mise en marche et arrêt ».</li><li class="nouveau">Polarité DP : la page des dimensions de la doc RoboCT inverse DP+ et DP− ; le schéma de câblage donne broche 8 = DP+ (+), broche 7 = DP− (−). Contrôler au multimètre avant le premier branchement.</li><li class="nouveau">Capacité d'entrée des drivers : non donnée dans la V1.2. Le pic à la fermeture de K1 reste estimé à quelques centaines d'ampères pendant moins de 0,5 ms ; précharge conseillée, selon la réponse de Manly sur la protection court-circuit.</li></ul></div>
   <div class="card warn"><h3>Jetson</h3><ul><li>Entrée Micro-Fit 3.0 2 × 2 du kit (broches 1–2 = +, 3–4 = 0 V) : contrôler la polarité au multimètre avant le premier branchement, et régler U4 à 24 V.</li><li>Fonctionnement des CANalyst-II U3 et U7 sur la Raspberry Pi 3 (Linux ARM) avec <code>python-can[canalystii]</code> : latence à mesurer avec les roues.</li></ul></div>
   <div class="card warn"><h3>Audio</h3><ul><li>Annulation d'écho : le micro U5 doit recevoir ce que la sculpture dit. Envoyer le son vers la sortie de U5 (carte son USB du reSpeaker) puis, par le jack 3,5 mm, vers les enceintes U6. Si le son part directement vers les enceintes en USB, la sculpture s'entendra parler. Vérifier dans la documentation Seeed que la sortie jack sert bien de référence d'écho.</li><li>Consommation ajoutée au Jetson : environ 10 W par l'USB (enceintes au volume maximal). BAT-B garde plus de 4 h d'autonomie (≈ 1 000 Wh utiles pour ≈ 170 W).</li><li>Placer le micro en hauteur, loin des enceintes et des roues.</li></ul></div>
   <div class="card warn"><h3>Raspberry Pi et abaisseurs</h3><ul><li><b>Quatre Raspberry Pi 3</b> (U9), une par caméra, pour que les 4 caméras filment en même temps ; l'une d'elles fait aussi la commande. Chacune a son abaisseur ; F23 passe à 5 A (4 cartes et la commande du son : jusqu'à ≈ 2 A sous 24 V). Chaque carte a sa microSD et rejoint le Jetson par le switch SW1. La Pi 3 n'a qu'un port Ethernet à 100 Mbit/s : largement assez pour une vidéo compressée en H.264.</li><li><b>Courant.</b> Raspberry Pi conseille 5,1 V et 2,5 A pour la Pi 3. Un module LM2596 donne 2 A au plus et chauffe vers 1,5 A sous 25 V ; une Pi 3 avec sa caméra consomme moins de 1 A : chaque abaisseur suffit. Si la tension baisse trop, la carte le signale (<code>vcgencmd get_throttled</code>).</li><li>Régler chaque sortie au multimètre <b>avant</b> de brancher : 5,1 V. Les modules sont livrés réglés au hasard, et 24 V détruiraient la carte. Bloquer ensuite le potentiomètre (vernis ou colle), à cause des vibrations.</li><li>Alimenter chaque Raspberry Pi par son connecteur micro-USB (câble à bornier), plutôt que par les broches 5 V du GPIO, qui n'ont pas de protection.</li><li>Commande du son : préciser la tension et le courant demandés, puis régler U8e.</li><li>Abaisseurs non isolés : le 0 V des Raspberry Pi est relié à la barre 0 V commune, comme le reste du circuit B.</li></ul></div>
