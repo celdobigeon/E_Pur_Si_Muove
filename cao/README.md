@@ -2,6 +2,25 @@
 
 Accès : **direct** = téléchargement sans compte ; **compte** = inscription gratuite ; **communauté** = modèle fait par un tiers.
 
+## Fichiers déjà téléchargés (dossier [`step/`](step/))
+
+| Repère | Fichier | Taille | Contenu |
+|---|---|---|---|
+| D1 | [D1_Victron_ArgoFET_100-2.stp](step/D1_Victron_ArgoFET_100-2.stp) | 1,2 Mo | Argo FET 100-2, référence exacte |
+| U4 | [U4_Victron_Orion-Tr_isole_220-280W.step](step/U4_Victron_Orion-Tr_isole_220-280W.step) | 8,3 Mo | boîtier des Orion-Tr isolés 220–280 W |
+| U2 | [U2_Victron_Orion-Tr_isole_110-120W.step](step/U2_Victron_Orion-Tr_isole_110-120W.step) | 1,5 Mo | boîtier des Orion-Tr isolés 110–120 W |
+| S1, S2 | [S1-S2_Victron_BatterySwitch_275A.step](step/S1-S2_Victron_BatterySwitch_275A.step) | 0,8 Mo | coupe-batterie 275 A |
+| F0–F2 | [F0-F2_Victron_porte-fusible_MIDI.step](step/F0-F2_Victron_porte-fusible_MIDI.step) | 2,1 Mo | porte-fusible MIDI |
+| CH1 | [CH1_Victron_BlueSmart_IP22.step](step/CH1_Victron_BlueSmart_IP22.step) | 12,7 Mo | chargeur Blue Smart IP22 |
+| U10 | [U10_RPi_Camera_Module_3_step.zip](step/U10_RPi_Camera_Module_3_step.zip) | 10 Mo | contient `Camera_module_3_wide_model_simple.stp` (grand angle) et la version standard |
+| U10 | [U10_RPi_Camera_Module_3_Wide_plan.pdf](step/U10_RPi_Camera_Module_3_Wide_plan.pdf) | 0,9 Mo | plan coté de la version grand angle |
+| U5 | [U5_reSpeaker_XVF3800_carte.stp](step/U5_reSpeaker_XVF3800_carte.stp) | 16,5 Mo | carte micro (avec la carte XIAO) |
+| U5 | [boîtier haut](step/U5_reSpeaker_XVF3800_boitier_haut.stp) · [boîtier bas](step/U5_reSpeaker_XVF3800_boitier_bas.stp) | 0,7 Mo chacun | boîtier Seeed |
+| ES | [ES_Schneider_XB5AS8445.stp](step/ES_Schneider_XB5AS8445.stp) | 1,6 Mo | arrêt d'urgence, modèle simplifié Schneider |
+| RA | [RA_Schneider_XB4BA31.stp](step/RA_Schneider_XB4BA31.stp) | 3,5 Mo | modèle simplifié commun à la famille XB4BA (même géométrie) |
+
+**Non téléchargé :** le contacteur K1 (TE LEV100A5ANG). Le serveur de TE refuse les téléchargements hors navigateur : ouvrir la [page TE](https://www.te.com/en/product-9-1618389-8.html), onglet CAD, et télécharger le STEP à la main. Les modèles qui demandent un compte (NVIDIA, Anderson, Finder, Molex, GrabCAD) restent aussi à télécharger à la main.
+
 ## Fichier STEP disponible
 
 | Repère | Composant | Source | Format | Accès | Remarque |
